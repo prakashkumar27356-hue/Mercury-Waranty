@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADMIN - MERCURY WARRANTY</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f2f2;padding:15px}
+.card{background:#fff;padding:18px;border-radius:12px;max-width:500px;margin:auto;box-shadow:0 4px 15px #ccc}
+h2{text-align:center;color:#d60000}input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:7px;font-size:16px}
+button{width:100%;padding:14px;background:#d60000;color:#fff;border:0;border-radius:7px;font-weight:bold;font-size:16px;margin-top:8px}
+.green{background:green}.blue{background:#1296db}
+</style></head><body>
+<div class="card" id="login">
+<h2>ADMIN LOGIN</h2>
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div class="card" id="panel" style="display:none">
+<h2>ADD BATTERY</h2>
+<input id="agent" value="MERCURY" placeholder="Agent Name">
+<select id="brand"><option>vivo</option><option>OPPO</option><option>SAMSUNG</option><option>MI</option><option>REALME</option></select>
+<input id="product" placeholder="Product Name Ex: B-08">
+<input id="code" placeholder="Batch Code Ex: LLD4772804">
+<input id="warranty" placeholder="Warranty Ex: 6 Months">
+<input id="common" placeholder="Common Type Ex: Y12, Y15, Y17">
+<button class="green" onclick="add()">ADD BATTERY</button>
+<button class="blue" onclick="bulk()">AUTO 100 CODE BANAO</button>
+<p id="msg"></p>
+</div>
+
+<script>
+const API="YAHAN_APPS_SCRIPT_LINK_DALO";
+function login(){
+ if(u.value=="PRAKASH" && p.value=="Bhawar@9950"){loginBox()}
+ else alert("Wrong Username / Password");
+}
+function loginBox(){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";}
+
+async function add(){
+ let data={action:"add",agent:agent.value,brand:brand.value,product:product.value,code:code.value.toUpperCase(),warranty:warranty.value,common:common.value};
+ let r=await fetch(API,{method:"POST",body:JSON.stringify(data)});
+ let d=await r.json(); msg.innerText=d.msg;
+}
+async function bulk(){
+ let qty=prompt("Kitne code banane hai?","100");
+ let data={action:"bulk",agent:agent.value,brand:brand.value,product:product.value,qty:qty,warranty:warranty.value,common:common.value};
+ let r=await fetch(API,{method:"POST",body:JSON.stringify(data)});
+ let d=await r.json(); msg.innerText=d.msg;
+}
+</script></body></html>
