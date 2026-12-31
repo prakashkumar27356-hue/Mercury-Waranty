@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERCURY BATTERY WARRANTY</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef5fb}
+.banner{background:linear-gradient(180deg,#dff1ff,#8fc7ee);text-align:center;padding:25px 10px}
+.banner h1{margin:0;font-size:38px}.tag{background:#1677d2;color:#fff;display:inline-block;padding:4px 18px;border-radius:20px;font-size:13px;margin:8px}
+.feat{font-size:13px;color:#333;line-height:22px}
+.battery{font-size:90px;margin:10px}
+.box{background:#fff;margin:12px;padding:15px;border:1px solid #ddd}
+input{width:100%;padding:14px;font-size:17px;border:1px solid #bbb;border-radius:6px;text-align:center;text-transform:uppercase}
+button{width:100%;padding:14px;background:#1296db;color:#fff;border:0;font-size:17px;font-weight:bold;border-radius:6px;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:12px}
+td{border:1px solid #ddd;padding:15px;font-size:16px}td:first-child{font-weight:bold;width:45%;background:#fafafa}
+.query{border:1px solid #7fc4e8;color:#1296db;background:#fff;padding:6px 14px;border-radius:4px}
+</style></head><body>
+
+<div class="banner">
+<h1 id="series">For vivo Series</h1>
+<div class="tag">Battery products</div>
+<div class="feat">◎ Large capacity &nbsp; ◎ 100% Cobalt<br>◎ Efficient and long-lasting &nbsp; ◎ Safe and reliable<br>◎ Overcurrent protection</div>
+<div class="battery">🔋</div>
+<b style="font-size:28px">5000 mAh</b>
+</div>
+
+<div class="box">
+<input id="code" placeholder="ENTER BATCH CODE / QR CODE">
+<button onclick="check()">CHECK WARRANTY</button>
+<div id="result"></div>
+</div>
+
+<script>
+const API="YAHAN_APPS_SCRIPT_LINK_DALO";
+
+let q=new URLSearchParams(location.search).get("code");
+if(q){document.getElementById("code").value=q;check();}
+
+async function check(){
+ let code=document.getElementById("code").value.trim().toUpperCase();
+ if(!code) return alert("Code dalo");
+ document.getElementById("result").innerHTML="<p align=center>Loading...</p>";
+ let r=await fetch(API+"?action=check&code="+encodeURIComponent(code));
+ let d=await r.json();
+ if(!d.ok){document.getElementById("result").innerHTML="<p align=center style='color:red'><b>INVALID CODE / FAKE PRODUCT</b></p>";return;}
+ document.getElementById("series").innerText="For "+d.brand+" Series";
+ document.getElementById("result").innerHTML=`
+ <table>
+ <tr><td>AGENT NAME</td><td>${d.agent}</td></tr>
+ <tr><td>PRODUCT NAME</td><td>${d.product}</td></tr>
+ <tr><td>BATCH CODE</td><td>${d.code}</td></tr>
+ <tr><td>PRODUCT STATE</td><td>${d.state}</td></tr>
+ <tr><td>EXTEND WARRANTY</td><td>${d.warranty}</td></tr>
+ <tr><td>ACTIVE TIME</td><td>${d.activeTime}</td></tr>
+ <tr><td>COMMON TYPE</td><td><span class="query" onclick="alert('${d.common}')">Click to Query</span></td></tr>
+ </table>`;
+}
+</script></body></html>
